@@ -60,8 +60,16 @@ app.put('/api/students/:id', async (req, res) => {
 });
 
 mongoose.connect(process.env.MONGO_URI)
-  .then(() => console.log('MongoDB connected'))
-  .catch((error) => console.log('MongoDB connection failed:', error.message));
+  .then(() => {
+    console.log('MongoDB connected');
+
+    app.listen(5000, () => {
+      console.log('Server running on http://localhost:5000');
+    });
+  })
+  .catch((error) => {
+    console.log('MongoDB connection failed:', error.message);
+  });
 // Get student by ID
 app.get("/api/students/:id", async (req, res) => {
   console.log("GET BY ID ROUTE LOADED");
@@ -104,4 +112,6 @@ app.delete("/api/students/:id", async (req, res) => {
   }
 });
 
-app.listen(5000, () => console.log('Server running on http://localhost:5000'));
+app.listen(5000, () => {
+  console.log('Server running on http://localhost:5000');
+});
